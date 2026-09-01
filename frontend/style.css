@@ -1,0 +1,1332 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Tiny5&display=swap');
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(#0F0F20, #04050A);
+    max-width: 100%;
+}
+
+.sobre-jogos {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 40px 60px;
+
+    max-width: 50%;
+}
+
+.sobre-jogos-slogan {
+    display: flex;
+    align-items: center;
+    color: #a3a3a3;
+    gap: 10px;
+
+    letter-spacing: 1px;
+    font-weight: 200;
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.sobre-jogos h1 {
+    font-family: 'Tiny5', sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    color: #FFFFFF;
+
+    margin-top: 0px;
+}
+
+.sobre-jogos span {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    color: #ffffffac;
+    text-align: justify;
+
+    line-height: 1.5;
+}
+
+/* ============================================ */
+/* Home */
+.header {
+    display: flex;
+    justify-content: space-around;
+    background-color: #0A0A15;
+    border-bottom: 1px solid #303144;
+}
+
+.tittle-header,
+.navbar-header {
+    display: flex;
+    align-items: center;
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #FFFFFF;
+}
+
+.navbar-header {
+    gap: 20px;
+}
+
+.tittle-header b {
+    color: #FE0000;
+}
+
+.tittle-header {
+    font-size: 14px;
+    gap: 10px;
+}
+
+.navbar-header a {
+    text-decoration: none;
+    font-size: 22px;
+}
+
+.nav-activate {
+    color: #FE0000 !important;
+    text-shadow: 0px 0px 12px #fe0000b3;
+}
+
+.nav-link {
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FE0000;
+    text-shadow: 0px 0px 12px #fe0000b3;
+    transform: scale(1.05);
+}
+
+.logo-header {
+    width: 20px;
+}
+
+.btn-login {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #FFFFFF;
+    padding: 10px 40px;
+    cursor: pointer;
+
+    background-color: #300000;
+    border: 2px solid #FE0000;
+
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    color: #ffffff;
+    background-color: #FE0000;
+    box-shadow: 0px 0px 12px #fe0000b3;
+
+    transform: scale(1.05);
+}
+
+/* ============================================ */
+/* Banner */
+
+.banner {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.75)), url('img/wallpaperUndertale.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 1000px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-p1 {
+    display: flex;
+    width: fit-content;
+    padding: 12px 14px;
+    font-family: 'Tiny5', sans-serif;
+    color: #ffffffb0;
+    align-items: center;
+    align-content: center;
+    gap: 25px;
+    font-size: 20px;
+
+    background-color: #0A0A15;
+    border: 2px solid #303144;
+
+    transition: all 0.75s ease;
+}
+
+.banner-p1:hover {
+    color: #ffffff;
+    box-shadow: 0px 0px 12px #f6ea3eaf;
+    transform: scale(1.05);
+}
+
+.banner h1 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 80px;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 6px #FE0000;
+}
+
+.banner b {
+    color: #FE0000;
+}
+
+.banner p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    color: #ffffffe5;
+    text-align: center;
+    width: 50%;
+    margin-top: 20px;
+}
+
+.img-heart {
+    width: 15px;
+}
+
+.banner-p2 {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-undertale,
+.btn-deltarune {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 26px;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.btn-undertale {
+    color: #FE0000;
+    background-color: #300000;
+    border: 2px solid #FE0000;
+
+    transition: all 0.3s ease;
+}
+
+.btn-undertale:hover {
+    color: #ffffff;
+    background-color: #FE0000;
+
+    transform: scale(1.05);
+}
+
+.btn-deltarune {
+    color: #955BE3;
+    background-color: #170e22;
+    border: 2px solid #955BE3;
+
+    transition: all 0.3s ease;
+}
+
+.btn-deltarune:hover {
+    color: #ffffff;
+    background-color: #955BE3;
+
+    transform: scale(1.05);
+}
+
+/* ============================================ */
+/* Proposta */
+
+.proposta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+
+.proposta-p1 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #a3a3a3;
+
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.proposta-p1 h2 {
+    margin: 5px;
+}
+
+.img-proposta {
+    width: 20px;
+}
+
+.proposta h1 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 40px;
+    color: #FFFFFF;
+
+    margin-top: 0px;
+}
+
+.proposta-desc {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    color: #ffffffac;
+    text-align: center;
+    width: 50%;
+}
+
+
+/* ======================================== */
+/* Proposta - Cards */
+
+.proposta-carrossel {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.card-proposta01,
+.card-proposta02,
+.card-proposta03 {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    padding: 20px 20px;
+
+    width: 100%;
+    max-width: 500px;
+
+    height: 300px;
+
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.card-proposta01:hover,
+.card-proposta02:hover,
+.card-proposta03:hover {
+    box-shadow: 0px 0px 12px #FE0000;
+    border: 4px solid #fe0000b3;
+    transform: scale(1.02);
+}
+
+.card-proposta01 p,
+.card-proposta02 p,
+.card-proposta03 p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+    text-align: justify;
+    width: 90%;
+}
+
+.img-card {
+    width: 40px;
+}
+
+/* ======================================== */
+/* Proposta - Parte 2 */
+
+.proposta2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 50px;
+    padding-bottom: 50px;
+    color: #ffffff;
+}
+
+.proposta2-header {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+
+    width: 87.5%;
+}
+
+.proposta-juncao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.proposta2-header h2 {
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #a3a3a3;
+    margin: 5px;
+}
+
+.proposta2-header h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    color: #FFFFFF;
+
+    margin-top: 0px;
+}
+
+/* Proposta 02 - Card */
+.proposta2-cards {
+    display: flex;
+    align-items: start;
+    gap: 20px;
+    max-width: 87.5%;
+    width: 100%;
+}
+
+.card1-proposta2,
+.card2-proposta2 {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 550px;
+    flex: 1;
+    box-sizing: border-box;
+
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.card1-proposta2:hover,
+.card2-proposta2:hover {
+    box-shadow: 0px 0px 12px #FE0000;
+    border: 4px solid #fe0000b3;
+    transform: scale(1.02);
+}
+
+.proposta2-imgcards {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 500px;
+}
+
+.cardProposta-texto {
+    padding: 10px 20px;
+}
+
+.cardProposta-texto h1 {
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #ffffff;
+    margin: 5px;
+}
+
+.cardProposta-texto p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    color: #a3a3a3;
+    text-align: justify;
+    width: 90%;
+}
+
+/* ========================================= */
+/* Footer */
+.footer {
+    display: flex;
+    align-self: flex-end;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 50px;
+
+    /* width: 100%; */
+    /* height: 100px; */
+
+    background-color: #0A0A15;
+    color: #FFFFFF;
+}
+
+.footer01 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer01,
+.footer02,
+.footer03 {
+    max-width: 450px;
+}
+
+.footer01-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.footer01 span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+.footer h4 {
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #FCC619;
+    margin: 0px;
+    margin-bottom: 15px;
+
+    font-size: 20px;
+}
+
+.footer02, .footer03 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer a {
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    color: #FFFFFF;
+    text-shadow: 0px 0px 12px #fcc619b3;
+    transform: scale(1.05);
+}
+
+/* ========================================================= */
+/* Sobre os Jogos - Header */
+
+.sobre-undertale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 50px 0px;
+}
+
+.titulo-sobre-undertale {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 90%;
+
+    padding: 40px 60px;
+}
+
+.titulo-sobre-undertale hr {
+    width: 100%;
+    height: 1px;
+    background-color: #555555;
+    border: none;
+}
+
+.titulo-sobre-undertale h1 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 50px;
+    color: #E50026;
+    text-shadow: 0px 0px 12px #e50026b3;
+
+    letter-spacing: 1px;
+    margin: 5px;
+}
+
+.cards-sobre-undertale {
+    display: flex;
+    flex-direction: column;
+    max-width: 90%;
+    width: 100%;
+    gap: 40px;
+}
+
+.cardsSobre01, .cardsSobre02 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.UndertaleConceito, .UndertaleLore, .UndertaleCombate, .UndertaleEscolhas, .UndertaleRotas {
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    padding: 30px 20px;
+}
+
+/* Cards Individuais */
+.cardsSobre01 {
+    justify-content: space-between;
+}
+
+
+.UndertaleLore {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-around;
+
+    min-height: 300px;
+    width: 55%; 
+}
+
+.UndertaleLore span {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    color: #a3a3a3;
+    text-align: justify;
+
+    line-height: 1.5;
+}
+
+.UndertaleLore-Inferior {
+    font-family: 'Tiny5', sans-serif;
+    display: flex;
+    justify-content: start;
+    gap: 100px;
+    width: 100%;
+
+    padding: 10px 20px;
+}
+
+.UndertaleLore-Inferior h4 {
+    font-family: 'Tiny5', sans-serif;
+    color: #a3a3a3;
+    margin: 0px;
+
+    font-size: 20px;
+}
+
+.UndertaleLore-Inferior01, .UndertaleLore-Inferior02, .UndertaleLore-Inferior03 {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+}
+
+.UndertaleLore-Inferior span {
+    font-family: 'Tiny5', sans-serif;
+    color: #ffffff;
+    text-shadow: 0px 0px 12px #FCC619;
+
+    font-size: 20px;
+}
+
+.UndertaleConceito {
+    min-height: 300px;
+    width: 45%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cardsSobre02 {
+    justify-content: space-between;
+}
+
+.cardSobreUndertale {
+    width: 100%;
+    height: 300px;
+}
+
+.img-conceito {
+    width: 25px;
+}
+
+.UndertaleConceito h2 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 24px;
+    margin: 0;
+    color: #FCC619;
+    text-shadow: 0px 0px 12px #fcc7197e;
+}
+
+.conceito01, .conceito02, .conceito03, .conceito04 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #a3a3a3;
+
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 22px;
+}
+
+/* 3 Cards agora */
+.UndertaleCombate h2, .UndertaleEscolhas h2, .UndertaleRotas h2 {
+    color: #ffffff;
+    font-family: 'Tiny5', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+
+    text-shadow: 0px 0px 6px #ffffff;
+}
+
+.UndertaleCombate span, .UndertaleEscolhas span {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+
+    text-align: justify;
+}
+
+.UndertaleRotas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.UndertaleRotas b {
+    color: #ffffff;
+    font-family: 'Tiny5', sans-serif;
+}
+
+.UndertaleRotas span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+    font-size: 22px;
+}
+
+/* ============================================= */
+/* Cards Personagens */
+.titulo-personagens {
+    color: #a3a3a3;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 32px;
+}
+
+.card-Personagem {
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    padding: 30px 20px;
+}
+
+.cards-personagens {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+
+    gap: 20px;
+}
+
+.cards-Personagens01, .cards-Personagens02 {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+.card-Personagem {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    max-width: 65%;
+    width: 100%;
+
+    transition: all 0.5s ease;
+}
+
+.card-Personagem:hover {
+    box-shadow: 0px 0px 12px #FE0000;
+    border: 4px solid #fe0000b3;
+    transform: scale(1.02);
+}
+
+.card-Personagem img {
+    max-width: 75px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.card-Personagem h3 {
+    font-family: 'Tiny5', sans-serif;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0;
+
+    margin: 0;
+}
+
+.card-Personagem h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 200;
+    font-size: 20px;
+    font-weight: 200;
+    color: #a3a3a3;
+    margin: 0;
+}
+
+.info-personagem p {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/* =================================================== */
+/* DELTARUNE */
+/* =================================================== */
+
+.sobre-Deltarune {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 50px 0px;
+}
+
+.titulo-sobre-Deltarune {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 90%;
+
+    padding: 40px 60px;
+}
+
+.titulo-sobre-Deltarune hr {
+    width: 100%;
+    height: 1px;
+    background-color: #555555;
+    border: none;
+}
+
+.titulo-sobre-Deltarune h1 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 50px;
+    color: #955BE3;
+    text-shadow: 0px 0px 12px #965be3c4;
+    letter-spacing: 1px;
+    margin: 5px;
+}
+
+.cards-sobre-Deltarune {
+    display: flex;
+    flex-direction: column;
+    max-width: 90%;
+    width: 100%;
+    gap: 40px;
+}
+
+.cardsSobre01, .cardsSobre02 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.DeltaruneConceito, .DeltaruneLore, .DeltaruneCombate, .DeltaruneEscolhas, .DeltaruneRotas {
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    padding: 30px 20px;
+}
+
+/* Cards Individuais */
+.DeltaruneLore {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-around;
+
+    min-height: 300px;
+    width: 55%; 
+}
+
+.DeltaruneLore span {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    color: #a3a3a3;
+    text-align: justify;
+
+    line-height: 1.5;
+}
+
+.DeltaruneLore-Inferior {
+    font-family: 'Tiny5', sans-serif;
+    display: flex;
+    justify-content: start;
+    gap: 100px;
+    width: 100%;
+
+    padding: 10px 20px;
+}
+
+.DeltaruneLore-Inferior h4 {
+    font-family: 'Tiny5', sans-serif;
+    color: #a3a3a3;
+    margin: 0px;
+
+    font-size: 20px;
+}
+
+.DeltaruneLore-Inferior01, .DeltaruneLore-Inferior02, .DeltaruneLore-Inferior03 {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+}
+
+.DeltaruneLore-Inferior span {
+    font-family: 'Tiny5', sans-serif;
+    color: #ffffff;
+    text-shadow: 0px 0px 12px #FCC619;
+
+    font-size: 20px;
+}
+
+.DeltaruneConceito {
+    min-height: 300px;
+    width: 45%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cardsSobre02 {
+    justify-content: space-between;
+}
+
+.cardSobreDeltarune {
+    width: 100%;
+    height: 300px;
+}
+
+.img-conceito {
+    width: 25px;
+}
+
+.DeltaruneConceito h2 {
+    font-family: 'Tiny5', sans-serif;
+    font-size: 24px;
+    margin: 0;
+    color: #FCC619;
+    text-shadow: 0px 0px 12px #fcc7197e;
+}
+
+.conceito01, .conceito02, .conceito03, .conceito04 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #a3a3a3;
+
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 22px;
+}
+
+/* 3 Cards agora */
+.DeltaruneCombate h2, .DeltaruneEscolhas h2, .DeltaruneRotas h2 {
+    color: #ffffff;
+    font-family: 'Tiny5', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+
+    text-shadow: 0px 0px 6px #ffffff;
+}
+
+.DeltaruneCombate span, .DeltaruneEscolhas span {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+
+    text-align: justify;
+}
+
+.DeltaruneRotas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.DeltaruneRotas b {
+    color: #ffffff;
+    font-family: 'Tiny5', sans-serif;
+}
+
+.DeltaruneRotas span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+    font-size: 22px;
+}
+
+/* ================================================== */
+/* Cadastro - Body Header */
+
+.cadastro-body {
+    display: flex;
+    padding: 100px 0px;
+    flex-direction: column;
+    min-height: 75vh;
+    align-items: center;
+}
+
+.cadastro-header {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    max-width: 30%;
+}
+
+.cadastro-header img {
+    width: 20px;
+}
+
+.cadastro-header h1 {
+    color: #ffffff;
+    font-family: 'Tiny5', sans-serif;
+    font-weight: 500;
+
+    text-shadow: 0px 0px 12px #E50026;
+}
+
+.cadastro-header p {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+    text-align: center;
+
+    font-size: 18px;
+}
+
+.card-cadastro {
+    display: flex;
+    flex-direction: column;
+    max-width: 40%;
+    width: 100%;
+
+
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    padding: 30px 20px;
+    gap: 20px;
+}
+
+.card-cadastro h2 {
+    font-family: 'Tiny5', sans-serif;
+    color: #FCC619;
+    font-weight: 600;
+    text-shadow: 0px 0px 6px #FCC619;
+}
+
+.cardsInfos01, .cardsInfos02 {
+    display: flex;
+    width: 100%;
+}
+
+.card-Placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.cardsInfos01 h4, .cardsInfos02 h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    margin: 0;
+}
+
+.cardsInfos01 input, .cardsInfos02 input {
+    width: 90%;
+    background: none;
+    color: rgb(213, 213, 213);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+
+    padding: 10px 10px;
+    border: 2px solid #303144;
+    outline: none;
+}
+
+.cardCadastro-header2 {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.cardCadastro-header2 h2 {
+    margin: 0;
+}
+
+.cardCadastro-header2 hr {
+    width: 100%;
+    height: 1px;
+    background-color: #555555;
+    border: none;
+}
+
+/* =========================================== */
+/* Parte 02 - Cadastro */
+
+.favGame {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.cardsInfos03, .cardsInfos04 {
+    display: flex;
+    width: 100%;
+
+    gap: 10px;
+}
+
+.gameOpt {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    padding: 40px 10px;
+
+    width: 100%;
+
+    background-color: #0F101B;
+    border: 2px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.gameOpt span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    font-size: 20px;
+}
+
+/* ============================================================== */
+/* Estilização do Botão de Radio */
+/* Radio externo (borda) */
+.jogoOpt-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;  /* Tamanho */
+    height: 20px;
+    border: 2px solid #E50026;
+    border-radius: 50%;
+    display: grid;
+    place-content: center; /* Centraliza o círculo interno */
+    cursor: pointer;
+}
+
+/* Círculo interno dentro do Radio se meche com ::before */
+.jogoOpt-radio::before {
+    content: ""; 
+    /* Width e Height tamanho do circulo interno */
+    width: 12px;  
+    height: 12px; 
+    
+    border-radius: 50%; /* Tamanho da Distancia */
+    background-color: #E50026;
+    transform: scale(0); /* Escala em 0 define q n aparece*/
+    transition: 120ms transform ease-in-out;
+}
+
+/* Agora ele aparece quando for checkado */
+.jogoOpt-radio:checked::before {
+    transform: scale(1);
+}
+/* ================================================================= */
+
+.cardsInfos04 {
+    gap: 40px;
+}
+
+.personOpt, .musicOpt {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+}
+
+.personOpt select, .musicOpt select {
+    background-color: #0F101B; /* Fundo escuro na caixa fechada */
+    color: rgb(213, 213, 213);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+
+    padding: 10px 5px;
+    border: 2px solid #303144;
+    outline: none;
+}
+
+/* Tira o fundo branco quando mostra as Opções */
+.personOpt select option, .musicOpt select option {
+    background-color: #0F101B; /* Fundo escuro nas opções da lista */
+    color: rgb(213, 213, 213);
+}
+
+.personOpt span, .musicOpt span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ======================================================== */
+
+.termosAceitacao {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.termosAceitacao input[type="checkbox"] {
+    background-color: transparent; /* Fundo transparente */
+    border: 2px solid #E50026;      /* Borda vermelha */
+    accent-color: #E50026;          /* Cor do preenchimento/símbolo quando marcado */
+    
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.termosAceitacao span {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.btnConta {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 22px;
+    width: 100%;
+    font-weight: 600;
+    color: #E50026;
+    padding: 10px 40px;
+    cursor: pointer;
+
+    background-color: #300000;
+    border: 2px solid #FE0000;
+
+    transition: all 0.3s ease;
+}
+
+.btnConta:hover {
+    color: #ffffff;
+    background-color: #FE0000;
+    box-shadow: 0px 0px 12px #fe0000b3;
+}
+
+.possuirConta {
+    display: flex;
+    align-self: center;
+    justify-content: center;
+
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    gap: 10px;
+}
+
+.possuirConta a {
+    color: #E50026;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.possuirConta a:hover {
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* =========================================== */
+/* Login */
+.login-body {
+    display: flex;
+    padding: 100px 0px;
+    flex-direction: column;
+    min-height: 58vh;
+    align-items: center;
+}
+
+.card-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 25%;
+    width: 100%;
+
+
+    background-color: #0F101B;
+    border: 4px solid #303144;
+
+    padding: 60px 20px;
+    gap: 20px;
+}
+
+.card-login img {
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0px 0px 10px rgba(244, 67, 54, 0.7));
+}
+
+.card-login h2 {
+    color: white;
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0;
+    font-family: 'Tiny5', sans-serif;
+}
+
+.card-login span {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.card-login b {
+    color: #E50026;
+    font-weight: 800;
+    text-shadow: 0px 0px 6px #300000;
+}
+
+.cardLogin-Placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.cardLogin-Placeholder h4 {
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    text-align: start;
+}
+
+.cardLogin-Placeholder input {
+    background: none;
+    color: rgb(213, 213, 213);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+
+    padding: 10px 10px;
+    border: 2px solid #303144;
+    outline: none;
+}

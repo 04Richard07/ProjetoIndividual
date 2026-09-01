@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UT & DR | Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/Undertale_red_soul.svg.webp">
+</head>
+
+<body>
+    <!-- =============================================== -->
+    <!-- header -->
+    <div class="header">
+        <div class="tittle-header">
+            <img class="logo-header" src="img/Undertale_red_soul.svg.webp" alt="Logo">
+            <h1>UT <b>&</b> DR</h1>
+        </div>
+        <div class="navbar-header">
+            <a class="nav-link" href="home.html">HOME</a>
+            <a class="nav-link" href="jogos.html">JOGOS</a>
+            <a style="text-decoration: none;" href="login.html"><button class="btn-login">LOGIN</button></a>
+        </div>
+    </div>
+    <!-- =============================================== -->
+    <!-- Cadastro -->
+    <div class="cadastro-body">
+        <div class="cadastro-header">
+            <img style="filter: drop-shadow(0px 0px 10px rgba(244, 67, 54, 0.7));" src="img/Undertale_red_soul.svg.webp"
+                alt="img-heart">
+            <h1>CRIAR CONTA</h1>
+            <p>Registre suas preferências: elas montam o seu perfil e definem as suas opções favoritas para definir um
+                perfil único.</p>
+        </div>
+        <!-- =============================================== -->
+        <div class="card-cadastro">
+            <h2>DADOS DA CONTA</h2>
+            <div class="cardsInfos01">
+                <div class="card-Placeholder">
+                    <h4>Nome de Usuário:</h4>
+                    <input type="text" placeholder="Digite seu Nome">
+                </div>
+                <div class="card-Placeholder">
+                    <h4>Sobrenome:</h4>
+                    <input type="text" placeholder="Digite seu Sobrenome">
+                </div>
+            </div>
+            <div class="cardsInfos02">
+                <div class="card-Placeholder">
+                    <h4>E-mail:</h4>
+                    <input type="text" placeholder="Digite seu Nome">
+                </div>
+                <div class="card-Placeholder">
+                    <h4>Senha:</h4>
+                    <input type="text" placeholder="Digite seu Sobrenome">
+                </div>
+            </div>
+            <div class="cardsInfos02">
+                <div class="card-Placeholder">
+                    <h4>Data Nascimento:</h4>
+                    <input type="date" style="width: 45%;">
+                </div>
+            </div>
+            <div class="cardCadastro-header2">
+                <hr>
+                <h2>SUAS PREFERÊNCIAS</h2>
+                <hr>
+            </div>
+            <h4 class="favGame">Jogo Favorito</h4>
+            <div class="cardsInfos03">
+                <div class="gameOpt">
+                    <input name="jogo" value="undertale" class="jogoOpt-radio" type="radio">
+                    <span>Undertale</span>
+                </div>
+                <div class="gameOpt">
+                    <input name="jogo" value="deltarune" class="jogoOpt-radio" type="radio">
+                    <span>Deltarune</span>
+                </div>
+                <div class="gameOpt">
+                    <input name="jogo" value="ambos" class="jogoOpt-radio" type="radio">
+                    <span>Ambos Igualmente</span>
+                </div>
+            </div>
+            <div class="cardsInfos04">
+                <div class="personOpt">
+                    <span>Personagem Favorito</span>
+                    <select name="person" id="#">
+                        <option selected disabled value="#">Selecione Uma Opção</option>
+                        <option value="FlowerMan">Flowery</option>
+                        <option value="FlowerMan">Gerson</option>
+                        <option value="FlowerMan">Asgore</option>
+                    </select>
+                </div>
+                <div class="musicOpt">
+                    <span>Música Favorita</span>
+                    <select name="music" id="#">
+                        <option selected disabled value="#">Selecione Uma Opção</option>
+                        <option value="FlowerMan">Flower Man</option>
+                        <option value="FlowerMan">Hammer Of Justice</option>
+                        <option value="FlowerMan">ASGORE</option>
+                    </select>
+                </div>
+            </div>
+            <div class="termosAceitacao">
+                <input type="checkbox">
+                <span>Aceito os Termos do Site</span>
+            </div>
+            <hr style="width: 100%; height: 1px; background-color: #555555; border: none;">
+            <button id="btnCadastrar" class="btnConta">CRIAR CONTA</button>
+            <span class="possuirConta">Já Possuí uma Conta? <a href="login.html">Entrar</a></span>
+        </div>
+    </div>
+    <!-- =============================================== -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer01">
+            <div class="footer01-header">
+                <img class="img-proposta" src="img/Undertale_red_soul.svg.webp" alt="Undertale_red_soul">
+                <h2>UNDERTALE & DELTARUNE</h2>
+            </div>
+            <span>Portal de fã dedicado aos jogos de Toby Fox. Conteúdo informativo, sem fins lucrativos. Todos os
+                direitos das obras pertencem aos seus criadores.</span>
+        </div>
+        <div class="footer02">
+            <h4>NAVEGAR</h4>
+            <a href="home.html">Home</a>
+            <a href="jogos.html">Sobre os Jogos</a>
+        </div>
+        <div class="footer03">
+            <h4>CONTA</h4>
+            <a href="login.html">Entrar</a>
+            <a href="cadastro.html">Cadastrar</a>
+        </div>
+    </footer>
+</body>
+
+</html>
