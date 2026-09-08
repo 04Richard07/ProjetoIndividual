@@ -31,9 +31,9 @@
                 <img src="img/Undertale_red_soul.svg.webp" alt="profile_photo">
                 <div class="dados-perfil">
                     <b>SAVE CARREGADO</b>
-                    <h4 id="lblNome">Nome</h4>
-                    <p id="lblEmail">email@exemplo.com</p>
-                    <p id="lblDataNasc">Nascimento: --/--/----</p>
+                    <h4 id="nome">Nome</h4>
+                    <p id="email">email@exemplo.com</p>
+                    <p id="DataNasc">Nascimento: --/--/----</p>
                 </div>
             </div>
             <button><a href="jogos.html">EXPLORAR JOGOS</a></button>
@@ -42,11 +42,11 @@
         <div class="cardsPreferencias">
             <div class="cardJogoFav cardFavPref">
                 <h2>JOGO FAVORITO</h2>
-                <p id="lblJogoFav">---</p>
+                <p id="JogoFav">---</p>
             </div>
             <div class="cardPersoFav cardFavPref">
                 <h2>PERSONAGEM FAVORITO</h2>
-                <p id="lblPersonagemFav">---</p>
+                <p id="PersonagemFav">---</p>
             </div>
             <div class="cardMusicaFav cardFavPref">
                 <h2>MÚSICA FAVORITA</h2>
@@ -58,7 +58,7 @@
                 <img id="imgMusicaLogo" src="img/musics/UndertaleLogo.png" alt="musicLogo">
                 <div class="dados-musica">
                     <b id="lblJogoMusica">UNDERTALE</b>
-                    <h4 id="lblNomeMusica">MEGALOVANIA</h4>
+                    <h4 id="nomeMusica">MEGALOVANIA</h4>
                     <p>Duração:</p>
                     <p id="lblDuracaoMusica">03:20</p>
                 </div>
@@ -110,12 +110,12 @@
         const usuario = JSON.parse(usuarioJson);
 
         // Preenche os dados do HTML
-        document.getElementById("lblNome").textContent = usuario.nome;
-        document.getElementById("lblEmail").textContent = usuario.email;
-        document.getElementById("lblDataNasc").textContent = `Nascimento: ${usuario.dataNascimento}`;
-        document.getElementById("lblJogoFav").textContent = usuario.jogoFavorito ? usuario.jogoFavorito.toUpperCase() : "---";
-        document.getElementById("lblPersonagemFav").textContent = usuario.personagemFavorito;
-        document.getElementById("lblMusicaFav").textContent = usuario.musicaFavorita;
+        document.getElementById("nome").textContent = usuario.nome;
+        document.getElementById("email").textContent = usuario.email;
+        document.getElementById("DataNasc").textContent = `Nascimento: ${usuario.dataNascimento}`;
+        document.getElementById("JogoFav").textContent = usuario.jogoFavorito ? usuario.jogoFavorito.toUpperCase() : "---";
+        document.getElementById("PersonagemFav").textContent = usuario.personagemFavorito;
+        document.getElementById("musicaFav").textContent = usuario.musicaFavorita;
 
         // Dicionário aqui das músicas (mais prático criar uma assim mesmo)
         const acervoMusicas = {
@@ -148,7 +148,7 @@
         };
 
         document.getElementById("lblJogoMusica").textContent = dadosMusica.jogo;
-        document.getElementById("lblNomeMusica").textContent = usuario.musicaFavorita ? usuario.musicaFavorita.toUpperCase() : "ASGORE";
+        document.getElementById("nomeMusica").textContent = usuario.musicaFavorita ? usuario.musicaFavorita.toUpperCase() : "ASGORE";
         document.getElementById("lblDuracaoMusica").textContent = dadosMusica.duracao;
         document.getElementById("imgMusicaLogo").src = dadosMusica.img;
         document.getElementById("linkOuvirMusica").href = dadosMusica.url;
