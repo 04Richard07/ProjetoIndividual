@@ -1330,3 +1330,321 @@ body {
     border: 2px solid #303144;
     outline: none;
 }
+
+/* ================================================ */
+/* Pág Perfil */
+
+.profile-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: start;
+
+    min-height: 75vh;
+}
+
+.cardInfos-perfil {
+    display: flex;
+    margin: 40px 10px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 60px;
+
+    width: 100%;
+    max-width: 80%;
+
+    height: 250px;
+
+    background-color: #0F101B;
+    border: 2px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.cardInfos-perfil img {
+    background-color: #300000;
+    border: 2px solid #E50026;
+    width: 30px;
+
+    padding: 40px;
+}
+
+.cardInfosDireita-Perfil {
+    display: flex;
+
+    align-items: center;
+    gap: 20px;
+}
+
+.dados-perfil b {
+    font-family: 'Tiny5', sans-serif;
+    color: #a3a3a3;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.dados-perfil h4 {
+    font-family: 'Tiny5', sans-serif;
+    color: white;
+    text-shadow: 0px 0px 6px #E50026;
+    font-size: 24px;
+    letter-spacing: 1.5;
+    margin: 10px 0 20px 0;
+}
+
+.dados-perfil p {
+    margin: 4px 0 4px 0;
+    font-size: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+}
+
+.cardInfos-perfil button {
+    padding: 18px 30px;
+    font-size: 18px;
+    font-weight: 800;
+
+    background-color: #300000;
+    border: 2px solid #E50026;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cardInfos-perfil button:hover {
+    background-color: #E50026;
+    box-shadow: 0px 0px 12px #E50026;
+    transform: scale(1.05);
+}
+
+.cardInfos-perfil a {
+    text-decoration: none;
+    color: white;
+}
+
+/* ======================================================== */
+/* Perfil - Cards */
+
+.pref-titulo {
+    align-self: start;
+    margin-left: 130px;
+
+    color: #FCC619;
+    font-family: 'Pixelify Sans', sans-serif;
+    text-shadow: 0px 0px 12px #FCC619;
+}
+
+.cardsPreferencias {
+    display: flex;
+    width: 87.5%;
+    justify-content: space-around;
+}
+
+.cardFavPref {
+    display: flex;
+    flex-direction: column;
+
+    display: flex;
+    margin: 40px 10px;
+    align-items: start;
+    padding: 30px 20px;
+    gap: 30px;
+
+    width: 100%;
+    height: 100px;
+
+    background-color: #0F101B;
+    border: 2px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.cardFavPref h2 {
+    color: #a3a3a3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0;
+}
+
+.cardFavPref p {
+    margin: 0;
+    font-size: 30px;
+    font-family: 'Tiny5', sans-serif;
+}
+
+.cardJogoFav p {
+    color: #E50026;
+    text-shadow: 0px 0px 12px #E50026;
+}
+
+.cardPersoFav p {
+    color: #955BE3;
+    text-shadow: 0px 0px 12px #955BE3;
+}
+
+
+.cardRotaFav p {
+    color: #28D6DF;
+    text-shadow: 0px 0px 12px #28D6DF;
+}
+
+.cardMusicaFav p {
+    color: #FCC619;
+    text-shadow: 0px 0px 12px #FCC619;
+}
+
+.cardMusicaPref {
+    display: flex;
+    margin: 40px 10px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 60px;
+
+    width: 100%;
+    max-width: 80%;
+
+    height: 250px;
+
+    background-color: #0F101B;
+    border: 2px solid #303144;
+
+    transition: all 0.3s ease;
+}
+
+.cardInfosDireita-Musica {
+    display: flex;
+
+    align-items: center;
+    gap: 20px;
+}
+
+.cardInfosDireita-Musica img {
+    max-width: 200px;
+}
+
+.dados-musica b {
+    font-family: 'Tiny5', sans-serif;
+    color: #a3a3a3;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.dados-musica h4 {
+    font-family: 'Tiny5', sans-serif;
+    color: white;
+    text-shadow: 0px 0px 6px #E50026;
+    font-size: 32px;
+    letter-spacing: 1.5;
+    margin: 10px 0 20px 0;
+}
+
+.dados-musica p {
+    margin: 4px 0 4px 0;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #a3a3a3;
+}
+
+.cardMusicaPref button {
+    padding: 18px 30px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+
+    background-color: #300000;
+    border: 2px solid #E50026;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cardMusicaPref a {
+    text-decoration: none;
+    color: white;
+}
+
+.cardMusicaPref button:hover {
+    background-color: #E50026;
+    font-weight: 800;
+    box-shadow: 0px 0px 12px #E50026;
+    transform: scale(1.05);
+}
+
+/* ====================================== */
+/* Mensagens de Erro */
+
+.alert-box {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #170507;
+    border: 3px solid #FE0000;
+    box-shadow: 0px 0px 14px rgba(254, 0, 0, 0.4);
+    padding: 16px 20px;
+    margin-bottom: 15px;
+    animation: fadeInSlide 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #fe000073;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.alert-title {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FE0000;
+    text-shadow: 0px 0px 8px rgba(254, 0, 0, 0.6);
+    letter-spacing: 1px;
+}
+
+.btn-close-alert {
+    background: none;
+    border: none;
+    color: #a3a3a3;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close-alert:hover {
+    color: #FFFFFF;
+    transform: scale(1.2);
+}
+
+.alert-content {
+    margin: 0;
+    padding-left: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #f7aab1;
+    line-height: 1.6;
+}
+
+.alert-content li {
+    margin-bottom: 4px;
+}
+
+/* Animação para exibir o alerta */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilo para destaque dos inputs com erro */
+.input-error {
+    border: 2px solid #FE0000 !important;
+    box-shadow: 0px 0px 8px rgba(254, 0, 0, 0.5);
+}

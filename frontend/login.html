@@ -30,16 +30,23 @@
             <img src="img/Undertale_red_soul.svg.webp" alt="undertale-soul">
             <h2>ENTRAR</h2>
             <span>* Seu Progresso foi carregado. Lembrar seu caminho até aqui te enche de <b>DETERMINAÇÃO</b></span>
+            <div id="msgErro" class="alert-box" style="display: none;">
+                <div class="alert-header">
+                    <span id="alertTitle" class="alert-title">⚠ ERRO AO ENTRAR</span>
+                    <button type="button" class="btn-close-alert" onclick="fecharAlerta()">✕</button>
+                </div>
+                <ul id="alertContent" class="alert-content"></ul>
+            </div>
             <div class="cardLogin-Placeholder">
                 <h4>E-mail:</h4>
-                <input type="text" placeholder="Digite seu e-mail">
+                <input type="text" id="iptEmail" placeholder="Digite seu e-mail">
             </div>
             <div class="cardLogin-Placeholder">
                 <h4>Senha:</h4>
-                <input type="password" placeholder="Digite sua senha">
+                <input type="password" id="iptSenha" placeholder="Digite sua senha">
             </div>
             <hr style="width: 100%; height: 1px; background-color: #555555; border: none;">
-            <button id="btnEntrar" class="btnConta">ENTRAR</button>
+            <button id="btnEntrar" onclick="entrar()" class="btnConta">ENTRAR</button>
             <span class="possuirConta">Não Possuí uma Conta ainda? <a href="cadastro.html">Cadastrar</a></span>
         </div>
     </div>
@@ -66,5 +73,98 @@
         </div>
     </footer>
 </body>
-
 </html>
+
+<!-- ========================================================== -->
+<!-- Script Java do Login | Entrar na conta -->
+<script>
+    const API_URL = "http://localhost:8080/usuarios"; // Definindo EndPoint basic
+
+    // Função para fechar manualmente o aviso de erro
+    function fecharAlerta() {
+        document.getElementById("msgErro").style.display = "none";
+    }
+
+    // ==========================================================================
+    // Função pra entrar no perfil
+    function entrar() {
+        // Pega os campos necessários (tanto email/senha quanto da caixa de erro)
+        const email = document.getElementById("iptEmail");
+        const senha = document.getElementById("iptSenha");
+        const msgErro = document.getElementById("msgErro");
+        const alertTitle = document.getElementById("alertTitle");
+        const alertContent = document.getElementById("alertContent");
+
+        // Limpa as classes de erro que ficaram no formulário
+        email.classList.remove("input-error");
+        senha.classList.remove("input-error");
+        msgErro.style.display = "none";
+        alertContent.innerHTML = "";
+
+        let erros = []; // Lista para armazenar os erros de validação
+
+        // Validações/Máscaras pra ver se escreveu algo errado
+        if (!email.value.trim()) { // Se tiver vazio
+            email.classList.add("input-error");
+            erros.push("Informe seu e-mail.");
+        } else if (!email.value.includes("@")) { // Se não tiver o @
+            email.classList.add("input-error");
+            erros.push("E-mail inválido (deve conter '@').");
+        }
+
+        // Se tiver vazio
+        if (!senha.value.trim()) {
+            senha.classList.add("input-error");
+            erros.push("Informe sua senha.");
+        }
+
+        // Exibe mensagens se houver campos inválidos
+        if (erros.length > 0) {
+            alertTitle.textContent = "⚠ ERRO AO ENTRAR! CAMPOS INVÁLIDOS:";
+            erros.forEach(e => {
+                alertContent.innerHTML += `<li>${e}</li>`;
+            });
+            msgErro.style.display = "block";
+            return;
+        }
+
+        // Monta os valores de credenciais (formato JSON) para enviar pra API
+        const credenciais = {
+            email: email.value.trim(),
+            senha: senha.value.trim()
+        };
+
+        // Envia a requisição POST do login para o Java
+        fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(credenciais) // Body é a resposta em JSON q tratamos acima
+        })
+            .then(resposta => {
+                // Verifica se deu certo (200) ou se deu errado (401 ou 404) e trata os erros
+                if (resposta.status === 200) {
+                    return resposta.json().then(usuario => {
+                        // Salva os dados do usuário no sessionStorage para manter a sessão ativa na navegação (assim evita de ficar saindo quando reiniciar a página)
+                        sessionStorage.setItem("USUARIO_LOGADO", JSON.stringify(usuario));
+                        alert(`Bem-vindo de volta, ${usuario.nome}!`);
+                        window.location.href = "profile.html"; // Redireciona para a tela inicial
+                    });
+                } else if (resposta.status === 401 || resposta.status === 404) { // Se der erro de busca ou credencial inválida, informa aqui
+                    email.classList.add("input-error");
+                    senha.classList.add("input-error");
+                    alertTitle.textContent = "⚠ FALHA NA AUTENTICAÇÃO:";
+                    alertContent.innerHTML = "<li>E-mail ou senha incorretos.</li>";
+                    msgErro.style.display = "block";
+                } else {
+                    alertTitle.textContent = "⚠ FALHA NO SERVIDOR:";
+                    alertContent.innerHTML = "<li>Erro ao processar login.</li>";
+                    msgErro.style.display = "block";
+                }
+            })
+            .catch(() => {
+                alertTitle.textContent = "⚠ ERRO DE CONEXÃO:";
+                alertContent.innerHTML = "<li>Não foi possível conectar ao servidor.</li>";
+                msgErro.style.display = "block";
+            });
+    }
+</script>

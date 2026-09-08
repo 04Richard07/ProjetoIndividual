@@ -18,14 +18,55 @@
             <h1>UT <b>&</b> DR</h1>
         </div>
         <div class="navbar-header">
-            <a class="nav-link" href="#">HOME</a>
+            <a class="nav-link" href="home.html">HOME</a>
             <a class="nav-link" href="jogos.html">JOGOS</a>
             <a style="text-decoration: none;" href="login.html"><button class="btn-login">LOGIN</button></a>
         </div>
     </div>
     <!-- =============================================== -->
     <!-- Profile - Body -->
-    
+    <div class="profile-body">
+        <div class="cardInfos-perfil">
+            <div class="cardInfosDireita-Perfil">
+                <img src="img/Undertale_red_soul.svg.webp" alt="profile_photo">
+                <div class="dados-perfil">
+                    <b>SAVE CARREGADO</b>
+                    <h4 id="lblNome">Nome</h4>
+                    <p id="lblEmail">email@exemplo.com</p>
+                    <p id="lblDataNasc">Nascimento: --/--/----</p>
+                </div>
+            </div>
+            <button><a href="jogos.html">EXPLORAR JOGOS</a></button>
+        </div>
+        <h1 class="pref-titulo">MINHA PREFERÊNCIA</h1>
+        <div class="cardsPreferencias">
+            <div class="cardJogoFav cardFavPref">
+                <h2>JOGO FAVORITO</h2>
+                <p id="lblJogoFav">---</p>
+            </div>
+            <div class="cardPersoFav cardFavPref">
+                <h2>PERSONAGEM FAVORITO</h2>
+                <p id="lblPersonagemFav">---</p>
+            </div>
+            <div class="cardMusicaFav cardFavPref">
+                <h2>MÚSICA FAVORITA</h2>
+                <p id="lblMusicaFav">---</p>
+            </div>
+        </div>
+        <div class="cardMusicaPref">
+            <div class="cardInfosDireita-Musica">
+                <img id="imgMusicaLogo" src="img/musics/UndertaleLogo.png" alt="musicLogo">
+                <div class="dados-musica">
+                    <b id="lblJogoMusica">UNDERTALE</b>
+                    <h4 id="lblNomeMusica">MEGALOVANIA</h4>
+                    <p>Duração:</p>
+                    <p id="lblDuracaoMusica">03:20</p>
+                </div>
+            </div>
+            <a id="linkOuvirMusica" href="#" target="_blank"><button>OUVIR MÚSICA</button></a>
+        </div>
+    </div>
+
     <!-- =============================================== -->
     <!-- Footer -->
     <footer class="footer">
@@ -51,3 +92,65 @@
 </body>
 
 </html>
+
+<!-- ========================================================== -->
+<!-- Script Java do Perfil -->
+<script>
+    window.onload = function () {
+        // Quandoa  tela carrega, executa a função para verificar se o usuário está logado e preencher os dados do perfil
+        const usuarioJson = sessionStorage.getItem("USUARIO_LOGADO"); // Pega os dados do usuário logado do sessionStorage
+
+        // Se não houver usuário logado, redireciona de volta para a tela de login (no caso, se usuario for falso)
+        if (!usuarioJson) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Converte os dados do usuário de JSON para um objeto JavaScript
+        const usuario = JSON.parse(usuarioJson);
+
+        // Preenche os dados do HTML
+        document.getElementById("lblNome").textContent = usuario.nome;
+        document.getElementById("lblEmail").textContent = usuario.email;
+        document.getElementById("lblDataNasc").textContent = `Nascimento: ${usuario.dataNascimento}`;
+        document.getElementById("lblJogoFav").textContent = usuario.jogoFavorito ? usuario.jogoFavorito.toUpperCase() : "---";
+        document.getElementById("lblPersonagemFav").textContent = usuario.personagemFavorito;
+        document.getElementById("lblMusicaFav").textContent = usuario.musicaFavorita;
+
+        // Dicionário aqui das músicas (mais prático criar uma assim mesmo)
+        const acervoMusicas = {
+            "Flower Man": {
+                jogo: "DELTARUNE",
+                duracao: "03:13",
+                img: "img/musics/DELTARUNELogo.png",
+                url: "https://music.youtube.com/watch?v=GWf9_qSrnOM"
+            },
+            "Hammer of Justice": {
+                jogo: "DELTARUNE",
+                duracao: "02:19",
+                img: "img/musics/DELTARUNELogo.png",
+                url: "https://music.youtube.com/watch?v=tBdLO8u-0L8"
+            },
+            "ASGORE": {
+                jogo: "UNDERTALE",
+                duracao: "02:37",
+                img: "img/musics/UndertaleLogo.png",
+                url: "https://music.youtube.com/watch?v=qrtt7mgwCTw"
+            }
+        };
+
+        // Aplica os dados da música favorita no card inferior
+        const dadosMusica = acervoMusicas[usuario.musicaFavorita] || {
+            jogo: "UNDERTALE",
+            duracao: "02:36",
+            img: "img/musics/UndertaleLogo.png",
+            url: "https://youtu.be/0FCvzsVlXpQ?si=hQMPHSqz0nxpH-xh"
+        };
+
+        document.getElementById("lblJogoMusica").textContent = dadosMusica.jogo;
+        document.getElementById("lblNomeMusica").textContent = usuario.musicaFavorita ? usuario.musicaFavorita.toUpperCase() : "ASGORE";
+        document.getElementById("lblDuracaoMusica").textContent = dadosMusica.duracao;
+        document.getElementById("imgMusicaLogo").src = dadosMusica.img;
+        document.getElementById("linkOuvirMusica").href = dadosMusica.url;
+    };
+</script>

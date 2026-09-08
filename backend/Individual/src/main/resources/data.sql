@@ -1,0 +1,2 @@
+INSERT INTO usuario (nome, email, senha, data_nascimento, jogo_favorito, personagem_favorito, musica_favorita) VALUES
+    ('Richard Diez', 'richard@gmail.com', '123456', '2007-04-13', 'Ambos', 'Flowery', 'Flowery Man');

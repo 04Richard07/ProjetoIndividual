@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="img/Undertale_red_soul.svg.webp">
 </head>
+<style>
+
+</style>
 
 <body>
     <!-- =============================================== -->
@@ -36,30 +39,37 @@
         <!-- =============================================== -->
         <div class="card-cadastro">
             <h2>DADOS DA CONTA</h2>
+            <div id="msgErro" class="alert-box" style="display: none;">
+                <div class="alert-header">
+                    <span id="alertTitle" class="alert-title">⚠ ERRO AO CADASTRAR</span>
+                    <button type="button" class="btn-close-alert" onclick="fecharAlerta()">✕</button>
+                </div>
+                <ul id="alertContent" class="alert-content"></ul>
+            </div>
             <div class="cardsInfos01">
                 <div class="card-Placeholder">
                     <h4>Nome de Usuário:</h4>
-                    <input type="text" placeholder="Digite seu Nome">
+                    <input type="text" id="iptNome" placeholder="Digite seu Nome">
                 </div>
                 <div class="card-Placeholder">
                     <h4>Sobrenome:</h4>
-                    <input type="text" placeholder="Digite seu Sobrenome">
+                    <input type="text" id="iptSobrenome" placeholder="Digite seu Sobrenome">
                 </div>
             </div>
             <div class="cardsInfos02">
                 <div class="card-Placeholder">
                     <h4>E-mail:</h4>
-                    <input type="text" placeholder="Digite seu Nome">
+                    <input type="text" id="iptEmail" placeholder="Digite seu E-mail">
                 </div>
                 <div class="card-Placeholder">
                     <h4>Senha:</h4>
-                    <input type="text" placeholder="Digite seu Sobrenome">
+                    <input type="password" id="iptSenha" placeholder="**************">
                 </div>
             </div>
             <div class="cardsInfos02">
                 <div class="card-Placeholder">
                     <h4>Data Nascimento:</h4>
-                    <input type="date" style="width: 45%;">
+                    <input type="date" id="iptDataNasc" style="width: 45%;">
                 </div>
             </div>
             <div class="cardCadastro-header2">
@@ -85,29 +95,23 @@
             <div class="cardsInfos04">
                 <div class="personOpt">
                     <span>Personagem Favorito</span>
-                    <select name="person" id="#">
-                        <option selected disabled value="#">Selecione Uma Opção</option>
-                        <option value="FlowerMan">Flowery</option>
-                        <option value="FlowerMan">Gerson</option>
-                        <option value="FlowerMan">Asgore</option>
+                    <select name="person" id="sltPersonagem">
+                        <option selected disabled value="">Carregando opções...</option>
                     </select>
                 </div>
                 <div class="musicOpt">
                     <span>Música Favorita</span>
-                    <select name="music" id="#">
-                        <option selected disabled value="#">Selecione Uma Opção</option>
-                        <option value="FlowerMan">Flower Man</option>
-                        <option value="FlowerMan">Hammer Of Justice</option>
-                        <option value="FlowerMan">ASGORE</option>
+                    <select name="music" id="sltMusica">
+                        <option selected disabled value="">Carregando opções...</option>
                     </select>
                 </div>
             </div>
             <div class="termosAceitacao">
-                <input type="checkbox">
+                <input type="checkbox" id="chkTermos">
                 <span>Aceito os Termos do Site</span>
             </div>
             <hr style="width: 100%; height: 1px; background-color: #555555; border: none;">
-            <button id="btnCadastrar" class="btnConta">CRIAR CONTA</button>
+            <button id="btnCadastrar" onclick="cadastrar()" class="btnConta">CRIAR CONTA</button>
             <span class="possuirConta">Já Possuí uma Conta? <a href="login.html">Entrar</a></span>
         </div>
     </div>
@@ -136,3 +140,122 @@
 </body>
 
 </html>
+<!-- ========================================================== -->
+<!-- ABAIXO ESTÁ O SCRIPT QUE VOU USAR PRA CONECTAR COM JAVA -->
+<!-- Porta 8080 é a usada no Java mesmo -->
+<script>
+    const API_URL = "http://localhost:8080/usuarios"; // Defini como API_URL pra simplesmente ser mais prático de usar
+
+    // =============================================
+    // Agora vai carregar as opções dos Personagens e Músicas do Java (GET /opcoes)
+    window.onload = function () {
+        fetch(`${API_URL}/opcoes`) // Realiza um GET no endpoint de opções (é uma "função do Java")
+            .then(resposta => resposta.json()) // Converte a resposta em JSON
+            .then(dados => {
+                const sltPersonagem = document.getElementById("sltPersonagem");
+                const sltMusica = document.getElementById("sltMusica");
+
+                sltPersonagem.innerHTML = '<option selected disabled value="">Selecione um Personagem</option>';
+                dados.personagens.forEach(personagem => {
+                    sltPersonagem.innerHTML += `<option value="${personagem}">${personagem}</option>`;
+                });
+
+                sltMusica.innerHTML = '<option selected disabled value="">Selecione uma Música</option>';
+                dados.musicas.forEach(musica => {
+                    sltMusica.innerHTML += `<option value="${musica}">${musica}</option>`;
+                }); // Se tudo der certo, vai colocar os Selects com as opções disponiveis no java (além de definir um disabled pra ele usar)
+            })
+            .catch(erro => console.error("Erro ao carregar opções:", erro)); // Se não der certo, vai mostrar o erro no console do navegador
+    };
+    // ============================================
+
+    // Função para fechar manualmente o aviso de erro
+    function fecharAlerta() {
+        document.getElementById("msgErro").style.display = "none";
+    }
+
+    // Aqui a função vai efetuar o cadastro da conta (temporariamente) no BAnco de Dados H2 no Java, usando o método POST
+    function cadastrar() {
+        // Pega todos os campos do formulário (incluindo os da mensagem de erro)
+        const nome = document.getElementById("iptNome");
+        const sobrenome = document.getElementById("iptSobrenome");
+        const email = document.getElementById("iptEmail");
+        const senha = document.getElementById("iptSenha");
+        const dataNasc = document.getElementById("iptDataNasc");
+        const sltPersonagem = document.getElementById("sltPersonagem");
+        const sltMusica = document.getElementById("sltMusica");
+        const chkTermos = document.getElementById("chkTermos");
+        const msgErro = document.getElementById("msgErro");
+        const alertTitle = document.getElementById("alertTitle");
+        const alertContent = document.getElementById("alertContent");
+        const jogoSelecionado = document.querySelector('input[name="jogo"]:checked');
+
+        // Pega todos os campos e remove a classe de erro, caso exista, e deixa com display none
+        const campos = [nome, email, senha, dataNasc, sltPersonagem, sltMusica];
+        campos.forEach(c => c.classList.remove("input-error"));
+        msgErro.style.display = "none";
+        alertContent.innerHTML = "";
+
+        let erros = []; // Cria uma lista de erros vazia para armazenar as mensagens de erro
+
+        // Validações no Client-Side
+        if (!nome.value.trim()) { nome.classList.add("input-error"); erros.push("Informe seu Nome."); }
+        if (!email.value.includes("@")) { email.classList.add("input-error"); erros.push("Email deve ter '@'."); }
+        if (!senha.value.trim()) { senha.classList.add("input-error"); erros.push("Preencha a Senha."); }
+        if (!dataNasc.value) { dataNasc.classList.add("input-error"); erros.push("Preencha a Data de Nascimento."); }
+        if (!jogoSelecionado) erros.push("Selecione seu Jogo Favorito.");
+        if (!sltPersonagem.value) { sltPersonagem.classList.add("input-error"); erros.push("Selecione um Personagem."); }
+        if (!sltMusica.value) { sltMusica.classList.add("input-error"); erros.push("Selecione uma Música."); }
+        if (!chkTermos.checked) erros.push("Aceite os Termos.");
+
+        // Se houver erros, exibe a mensagem de erro e retorna sem enviar a requisição
+        if (erros.length > 0) {
+            alertTitle.textContent = "⚠ ERRO AO CADASTRAR! CAMPOS INVÁLIDOS:";
+            erros.forEach(e => {
+                alertContent.innerHTML += `<li>${e}</li>`;
+            });
+            msgErro.style.display = "block";
+            return;
+        }
+
+        // Se der certo, vai criar o corpo da requisição com os dados do formulário e enviar para o Java (POST /usuarios)
+        const nomeCompleto = `${nome.value.trim()} ${sobrenome.value.trim()}`.trim();
+
+        const corpoRequisicao = {
+            nome: nomeCompleto,
+            email: email.value.trim(),
+            senha: senha.value.trim(),
+            dataNascimento: dataNasc.value,
+            jogoFavorito: jogoSelecionado.value,
+            personagemFavorito: sltPersonagem.value,
+            musicaFavorita: sltMusica.value
+        };
+
+        // Realiza um FETCH para enviar os dados (POST), onde irá verificar qual erro vai retornar
+        fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(corpoRequisicao)
+        })
+            .then(resposta => {
+                if (resposta.status === 201) {
+                    alert("Conta criada com sucesso!");
+                    window.location.href = "login.html";
+                } else if (resposta.status === 409) {
+                    email.classList.add("input-error");
+                    alertTitle.textContent = "⚠ CONFLITO NA CONTA:";
+                    alertContent.innerHTML = "<li>Este email já está em uso.</li>";
+                    msgErro.style.display = "block";
+                } else {
+                    alertTitle.textContent = "⚠ PROBLEMA NO REGISTRO:";
+                    alertContent.innerHTML = "<li>Erro ao cadastrar.</li>";
+                    msgErro.style.display = "block";
+                }
+            })
+            .catch(() => {
+                alertTitle.textContent = "⚠ ERRO DO SERVIDOR:";
+                alertContent.innerHTML = "<li>Erro de conexão com o servidor.</li>";
+                msgErro.style.display = "block";
+            });
+    }
+</script>
