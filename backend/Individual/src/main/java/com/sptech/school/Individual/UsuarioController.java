@@ -57,7 +57,7 @@ public class UsuarioController {
                 || usuarioCriado.getEmail() == null || !usuarioCriado.getEmail().contains("@")
                 || usuarioCriado.getSenha() == null || usuarioCriado.getSenha().isBlank()
                 || usuarioCriado.getDataNascimento() == null) {
-            return ResponseEntity.status(400).build(); // Retorna pro usuário "Tu fez uma requisição zoada"
+            return ResponseEntity.status(400).build();
         }
 
         // =================================================================================
@@ -166,10 +166,10 @@ public class UsuarioController {
     @GetMapping("/opcoes")
     public ResponseEntity<OpcoesUsuario> listarOpcoes() {
         OpcoesUsuario opcoes = new OpcoesUsuario(
-                List.of("Flowey", "Gerson", "Asgore"),
+                List.of("Flowery", "Gerson", "Asgore"),
                 List.of("Flower Man", "Hammer Of Justice", "ASGORE")
         );
-        return ResponseEntity.ok(opcoes);
+        return ResponseEntity.status(200).build();
     }
 
     // POST /usuario/login -> vai servir pra ver se o login deu certo
