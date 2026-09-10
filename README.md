@@ -21,7 +21,7 @@ Para o passo a passo de inicialização, você deve:
 
 ---
 
-### 📂 Endpoints Principais da API (`http://localhost:8080/usuarios`)
+### Endpoints da API (`http://localhost:8080/usuarios`) que adicionei:
 
 * **GET `/usuarios/opcoes`**: Carrega as opções de personagens e músicas nos campos de seleção.
 * **GET `/usuarios`**: Lista todos os usuários cadastrados.
