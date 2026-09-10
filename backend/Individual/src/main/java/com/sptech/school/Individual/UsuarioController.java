@@ -169,7 +169,7 @@ public class UsuarioController {
                 List.of("Flowery", "Gerson", "Asgore"),
                 List.of("Flower Man", "Hammer Of Justice", "ASGORE")
         );
-        return ResponseEntity.status(200).build();
+        return ResponseEntity.status(200).body(opcoes);
     }
 
     // POST /usuario/login -> vai servir pra ver se o login deu certo
